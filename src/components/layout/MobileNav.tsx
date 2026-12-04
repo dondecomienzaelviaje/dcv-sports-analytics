@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Brand, NavLinks } from "./Sidebar";
+import { UserBox } from "./UserBox";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -20,7 +21,7 @@ export function MobileNav() {
       {open && (
         <div className="fixed inset-0 z-50 bg-black/70" onClick={() => setOpen(false)}>
           <div
-            className="h-full w-72 border-r border-border bg-surface p-5"
+                       className="flex h-full w-72 flex-col border-r border-border bg-surface p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-6 flex items-center justify-between">
@@ -30,6 +31,7 @@ export function MobileNav() {
               </button>
             </div>
             <NavLinks onNavigate={() => setOpen(false)} />
+            <UserBox />
           </div>
         </div>
       )}

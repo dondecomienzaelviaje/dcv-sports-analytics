@@ -16,3 +16,7 @@ body {
   color: var(--color-fg);
   -webkit-font-smoothing: antialiased;
 }
+
+:root {
+  color-scheme: dark;
+}

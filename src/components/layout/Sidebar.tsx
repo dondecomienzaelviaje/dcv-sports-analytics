@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { NAV_ITEMS } from "@/lib/navigation";
+import { UserBox } from "./UserBox";
 
 export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -50,6 +51,7 @@ export function Sidebar() {
     <aside className="hidden w-64 shrink-0 flex-col gap-8 border-r border-border bg-surface p-5 lg:flex">
       <Brand />
       <NavLinks />
+      <UserBox />
     </aside>
   );
 }
