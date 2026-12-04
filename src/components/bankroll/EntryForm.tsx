@@ -1,6 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { addEntry, type BankrollState } from "@/app/(app)/mi-banca/actions";
+import { CURRENCIES, DEFAULT_CURRENCY } from "@/lib/format";
 
 const inputClass =
   "w-full rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-gold/60";
@@ -10,15 +11,29 @@ export function EntryForm() {
 
   return (
     <form action={formAction} className="space-y-4">
-      <div>
-        <label htmlFor="kind" className="mb-1 block text-xs text-muted">
-          Tipo
-        </label>
-        <select id="kind" name="kind" defaultValue="deposito" className={inputClass}>
-          <option value="deposito">Depósito</option>
-          <option value="retiro">Retiro</option>
-          <option value="ajuste">Ajuste</option>
-        </select>
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <label htmlFor="kind" className="mb-1 block text-xs text-muted">
+            Tipo
+          </label>
+          <select id="kind" name="kind" defaultValue="deposito" className={inputClass}>
+            <option value="deposito">Depósito</option>
+            <option value="retiro">Retiro</option>
+            <option value="ajuste">Ajuste</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="currency" className="mb-1 block text-xs text-muted">
+            Moneda
+          </label>
+          <select id="currency" name="currency" defaultValue={DEFAULT_CURRENCY} className={inputClass}>
+            {CURRENCIES.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.code}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div>
