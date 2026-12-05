@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/Card";
 import { createClient } from "@/lib/supabase/server";
 import { PartidosTabs } from "@/components/matches/PartidosTabs";
 
-const SEASONS = [2024, 2023, 2022];
+const SEASONS = [2026, 2025, 2024, 2023, 2022];
 const PAGE_SIZE = 50;
 
 type League = { id: number; name: string; country: string };
@@ -61,7 +61,7 @@ async function MatchesContent({ searchParams }: { searchParams: SearchParams }) 
     leagues.find((l) => l.id === 39) ??
     leagues[0];
   const requestedSeason = Number(params.temporada);
-  const season = SEASONS.includes(requestedSeason) ? requestedSeason : SEASONS[0];
+  const season = SEASONS.includes(requestedSeason) ? requestedSeason : 2025;
   const page = Math.max(1, Math.floor(Number(params.pagina)) || 1);
   const from = (page - 1) * PAGE_SIZE;
 
@@ -194,12 +194,16 @@ export default function PartidosPage({ searchParams }: { searchParams: SearchPar
     <>
       <PageHeader
         title="Partidos"
-        description="Historial real importado de API-Football (temporadas 2022 a 2024)."
+        description="Historial de resultados (temporadas 2022 a 2026)."
         />
         <PartidosTabs active="historial" />
       <Suspense fallback={<p className="text-sm text-muted">Cargando…</p>}>
         <MatchesContent searchParams={searchParams} />
       </Suspense>
-    </>
+      <p className="mt-6 text-xs text-muted">
+        Datos: API-Football y football-data.co.uk, a través del conjunto
+        eatpizzanot/soccer-dataset (licencia CC-BY-4.0).
+      </p>
+     </>
   );
 }

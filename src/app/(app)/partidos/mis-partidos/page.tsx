@@ -12,7 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 
 
 // Los equipos de cada liga se toman de la última temporada importada.
-const TEAMS_SEASON = 2024;
+const TEAMS_SEASONS = [2025, 2026];
 
 type TeamPair = { home: TeamOption | null; away: TeamOption | null };
 
@@ -33,7 +33,7 @@ async function MyMatchesContent() {
           "home:teams!matches_home_team_id_fkey(id, name), away:teams!matches_away_team_id_fkey(id, name)"
         )
         .eq("league_id", l.id)
-        .eq("season", TEAMS_SEASON)
+        .in("season", TEAMS_SEASONS)
     )
   );
 
