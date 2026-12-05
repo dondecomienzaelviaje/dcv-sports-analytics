@@ -10,7 +10,7 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-1">
       {NAV_ITEMS.map(({ label, href, icon: Icon }) => {
-        const active = pathname === href;
+                const active = pathname === href || pathname.startsWith(href + "/");
         return (
           <Link
             key={href}

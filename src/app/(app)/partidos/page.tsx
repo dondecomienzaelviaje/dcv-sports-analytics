@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { createClient } from "@/lib/supabase/server";
+import { PartidosTabs } from "@/components/matches/PartidosTabs";
 
 const SEASONS = [2024, 2023, 2022];
 const PAGE_SIZE = 50;
@@ -194,7 +195,8 @@ export default function PartidosPage({ searchParams }: { searchParams: SearchPar
       <PageHeader
         title="Partidos"
         description="Historial real importado de API-Football (temporadas 2022 a 2024)."
-      />
+        />
+        <PartidosTabs active="historial" />
       <Suspense fallback={<p className="text-sm text-muted">Cargando…</p>}>
         <MatchesContent searchParams={searchParams} />
       </Suspense>
