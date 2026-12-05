@@ -195,8 +195,8 @@ export default function PartidosPage({ searchParams }: { searchParams: SearchPar
       <PageHeader
         title="Partidos"
         description="Historial de resultados (temporadas 2022 a 2026)."
-        />
-        <PartidosTabs active="historial" />
+      />
+      <PartidosTabs active="historial" />
       <Suspense fallback={<p className="text-sm text-muted">Cargando…</p>}>
         <MatchesContent searchParams={searchParams} />
       </Suspense>
@@ -204,6 +204,6 @@ export default function PartidosPage({ searchParams }: { searchParams: SearchPar
         Datos: API-Football y football-data.co.uk, a través del conjunto
         eatpizzanot/soccer-dataset (licencia CC-BY-4.0).
       </p>
-     </>
+    </>
   );
 }

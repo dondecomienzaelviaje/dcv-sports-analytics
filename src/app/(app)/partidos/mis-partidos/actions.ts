@@ -29,7 +29,17 @@ function parseKickoff(raw: string): string | null {
 }
 
 const ODDS_ERROR = "Para guardar cuotas completa la casa y las tres cuotas (entre 1.01 y 1000).";
-
+// Un equipo "juega" en una liga si aparece en al menos un partido de esa liga.
+async function teamPlaysInLeague(leagueId: number, teamId: number) {
+  const supabase = createClient();
+  const { count, error } = await supabase
+    .from("matches")
+    .select("id", { count: "exact", head: true })
+    .eq("league_id", leagueId)
+    .or(`home_team_id.eq.${teamId},away_team_id.eq.${teamId}`);
+  if (error) return null;
+  return (count ?? 0) > 0;
+}
 export async function createUserMatch(
   _prev: MatchState,
   formData: FormData
@@ -42,7 +52,16 @@ export async function createUserMatch(
   if (!leagueId || !homeId || !awayId) return { error: "Elige la liga y los dos equipos." };
   if (homeId === awayId) return { error: "El local y el visitante deben ser equipos distintos." };
   if (!kickoff) return { error: "Escribe una fecha y hora válidas." };
-
+  const [homeOk, awayOk] = await Promise.all([
+    teamPlaysInLeague(leagueId, homeId),
+    teamPlaysInLeague(leagueId, awayId),
+  ]);
+  if (homeOk === null || awayOk === null) {
+    return { error: "No se pudieron validar los equipos. Intenta de nuevo." };
+  }
+  if (!homeOk || !awayOk) {
+    return { error: "Uno de los equipos no juega en la liga elegida. Revisa la liga y los equipos." };
+  }
   // Las cuotas iniciales son opcionales, pero si se llena una parte, deben ir completas.
   const bookmaker = String(formData.get("bookmaker") ?? "").trim();
   const rawOdds = ["home_odds", "draw_odds", "away_odds"].map((k) =>

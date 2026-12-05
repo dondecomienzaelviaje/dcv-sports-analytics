@@ -106,9 +106,8 @@ export default function MisPartidosPage() {
     <>
       <PageHeader
         title="Partidos"
-        description="Historial real importado de API-Football (temporadas 2022 a 2024)."
-        />
-      <PartidosTabs active="historial" />
+        description="Registra tus partidos y las cuotas que ves en las casas de apuestas."
+      />
       <PartidosTabs active="mis-partidos" />
       <Suspense fallback={<p className="text-sm text-muted">Cargando…</p>}>
         <MyMatchesContent />

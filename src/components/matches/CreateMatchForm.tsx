@@ -29,6 +29,16 @@ export function CreateMatchForm({
   const [leagueId, setLeagueId] = useState<number>(leagues[0]?.id ?? 0);
   const [odds, setOdds] = useState({ home: "", draw: "", away: "" });
   const listId = useId();
+    // Tras guardar, React vacía el formulario. Se reinicia también el estado
+  // para que la liga mostrada y la lista de equipos no queden desfasadas.
+  const [lastState, setLastState] = useState(state);
+  if (state !== lastState) {
+    setLastState(state);
+    if (state.ok) {
+      setLeagueId(leagues[0]?.id ?? 0);
+      setOdds({ home: "", draw: "", away: "" });
+    }
+  }
 
   const teams = teamsByLeague[leagueId] ?? [];
   const h = num(odds.home);

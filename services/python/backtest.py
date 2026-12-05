@@ -15,7 +15,7 @@ LEAGUES = {
     61: "Ligue 1",
     239: "Primera A (Colombia)",
 }
-TEST_SEASON = 2024
+TEST_SEASONS = [2025, 2026]
 MIN_TRAIN = 200
 
 df = pd.read_csv(Path(__file__).parent / "matches.csv")
@@ -29,7 +29,7 @@ rows = []
 skipped = 0
 for lid, name in LEAGUES.items():
     league = df[df["league_id"] == lid]
-    test = league[league["season"] == TEST_SEASON].copy()
+    test = league[league["season"].isin(TEST_SEASONS)].copy()
     test["block"] = test["kickoff"].dt.strftime("%Y-%m")
     for _, block in test.groupby("block"):
         start = block["kickoff"].min().normalize()
