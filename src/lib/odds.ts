@@ -34,4 +34,5 @@ export function impliedProbability(odds: number) {
     "Rushbet",
     "Betano",
     "Bet365",
+    "Pinnacle",
   ];
